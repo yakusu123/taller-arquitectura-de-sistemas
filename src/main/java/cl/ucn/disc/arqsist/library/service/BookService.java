@@ -1,7 +1,3 @@
-/*
- * Copyright (c) 2026. Arquitectura de Sistemas, DISC, UCN, Antofagasta.
- */
-
 package cl.ucn.disc.arqsist.library.service;
 
 import cl.ucn.disc.arqsist.library.dao.BookDao;
@@ -9,9 +5,6 @@ import cl.ucn.disc.arqsist.library.model.Book;
 
 import java.util.List;
 
-/**
- * Servicio encargado de la gestion de libros y control de inventario.
- */
 public final class BookService {
 
     private final BookDao dao;
@@ -22,6 +15,18 @@ public final class BookService {
 
     public List<Book> listAll() {
         return dao.findAll();
+    }
+
+    public Page<Book> listPage(int page, int size) {
+        if (page < 1) {
+            throw new IllegalArgumentException("page must be >= 1");
+        }
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("size must be between 1 and 100");
+        }
+        long total = dao.count();
+        long offset = (long) (page - 1) * size;
+        return new Page<>(dao.listPage(offset, size), page, size, total);
     }
 
     public Book findById(int id) {
