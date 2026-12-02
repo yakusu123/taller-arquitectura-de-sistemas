@@ -1,0 +1,33 @@
+2026-12-01 22:15:18,363 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-01 22:15:18,375 INFO o.a.j.JMeter: Loading user properties from: C:\Users\Yakusu\Desktop\clases\CursoArquitectura de Sistemas\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\user.properties
+2026-12-01 22:15:18,377 INFO o.a.j.JMeter: Loading system properties from: C:\Users\Yakusu\Desktop\clases\CursoArquitectura de Sistemas\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\system.properties
+2026-12-01 22:15:18,383 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-01 22:15:18,383 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: java.version=1.8.0_511
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) Client VM
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: os.name=Windows 11
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: os.arch=x86
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: os.version=10.0
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: file.encoding=Cp1252
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: java.awt.headless=null
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-01 22:15:18,384 INFO o.a.j.JMeter: Available Processors =12
+2026-12-01 22:15:18,388 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-01 22:15:18,388 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-01 22:15:18,388 INFO o.a.j.JMeter: JMeterHome=C:\Users\Yakusu\Desktop\clases\CursoArquitectura de Sistemas\apache-jmeter-5.6.3\apache-jmeter-5.6.3
+2026-12-01 22:15:18,388 INFO o.a.j.JMeter: user.dir  =C:\Users\Yakusu\Desktop\clases\CursoArquitectura de Sistemas\03.architectures\library
+2026-12-01 22:15:18,389 INFO o.a.j.JMeter: PWD       =C:\Users\Yakusu\Desktop\clases\CursoArquitectura de Sistemas\03.architectures\library
+2026-12-01 22:15:23,327 INFO o.a.j.JMeter: IP: 192.168.56.1 Name: DESKTOP-DVT2PD8 FullName: DESKTOP-DVT2PD8
+2026-12-01 22:15:23,353 INFO o.a.j.JMeter: Loaded icon properties from org/apache/jmeter/images/icon.properties
+2026-12-01 22:15:23,625 INFO o.a.j.JMeterGuiLauncher: Setting LAF to: com.github.weisj.darklaf.DarkLaf:com.github.weisj.darklaf.theme.DarculaTheme
+2026-12-01 22:22:44,825 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-01 22:22:44,826 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-01 22:22:44,826 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-01 22:22:44,826 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-01 22:22:44,826 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-01 22:22:44,827 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-01 22:33:08,673 INFO o.a.j.s.FileServer: Default base='C:\Users\Yakusu\Desktop\clases\CursoArquitectura de Sistemas\03.architectures\library'
+2026-12-01 22:33:08,674 INFO o.a.j.s.FileServer: Set new base='C:\Users\Yakusu\Desktop\clases\CursoArquitectura de Sistemas\03.architectures\library\docs\bench'
+2026-12-01 22:33:08,870 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-01 22:33:08,891 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-01 22:33:08,893 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
