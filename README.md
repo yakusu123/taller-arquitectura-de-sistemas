@@ -101,9 +101,9 @@ and members.
 
 ## REST API
 
-| Method | Path                         | Description                                     |
-|--------|------------------------------|-------------------------------------------------|
-| GET    | `/books`                     | List all books                                  |
+| Method | Path                         | Description                                                     |
+|--------|------------------------------|-----------------------------------------------------------------|
+| GET    | `/books?page=1&size=20`      | Paginated list of books (default `page=1`, `size=20`, max `100`) |
 | POST   | `/books`                     | Add a book `{title, author, isbn, totalCopies}` |
 | GET    | `/books/{id}`                | Get one book                                    |
 | GET    | `/members`                   | List all members                                |
@@ -175,6 +175,13 @@ Start the app with `./gradlew run`. Then run the client in a second terminal:
 ./gradlew runClient
 ./gradlew runClient --args="1 2"
 ```
+
+## Performance
+
+`GET /books` is paginated (`page=1&size=20`, max `size=100`) to avoid unbounded responses. Under a 10,000-book
+benchmark dataset at concurrency 50, pagination reduced `GET /books` `p95` latency by **97.8%** (`1710.9 ms` to
+`38.0 ms`) and response size by **99.6%** (`82,888` to `330` bytes). See [benchmark-stage-4.md](docs/benchmark-stage-4.md)
+for the full protocol, charts, and raw evidence in `docs/bench/`.
 
 ## Build & tests
 
