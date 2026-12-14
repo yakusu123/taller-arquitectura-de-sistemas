@@ -13,3 +13,33 @@ Rel(operator, library, "Queries members via CLI using")
 
 LAYOUT_WITH_LEGEND()
 @enduml
+
+@startuml
+!include <C4/C4_Container>
+
+title Level 2: Container — Project Library
+
+Person(librarian, "Librarian", "Uses the web UI to manage books, members, loans, and reservations.")
+Person(operator, "Operator / Developer", "Runs the CLI client to list or query members.")
+
+System_Boundary(library, "Project Library") {
+    Container(browser, "Browser UI", "HTML, Bulma CSS, Vanilla JS", "Single-page application loaded from Javalin classpath (/public).")
+    Container(cli_client, "Member CLI Client", "Java 26, MemberClientApp", "Command-line client that consumes the gRPC service.")
+
+    Container_Boundary(jvm, "Library JVM Process") {
+        Container(rest_server, "Javalin REST Server", "Java 26, Javalin 7.2.3", "Serves static UI files from /public and REST JSON API on port 7070.")
+        Container(grpc_server, "Member gRPC Server", "Java 26, gRPC 1.85.1, Netty", "Exposes MemberService RPCs on port 50051.")
+    }
+
+    ContainerDb(db, "SQLite Database", "SQLite 3, database.db", "Stores books, members, loans, and reservations.")
+}
+
+Rel(librarian, browser, "Uses", "HTTPS / Browser")
+Rel(browser, rest_server, "Loads static UI (/public) and calls API", "HTTP/JSON (7070)")
+Rel(operator, cli_client, "Runs", "CLI")
+Rel(cli_client, grpc_server, "Calls MemberService RPCs", "gRPC/Protobuf (50051)")
+Rel(rest_server, db, "Reads and writes", "JDBC / SQLite")
+Rel(grpc_server, db, "Reads and writes", "JDBC / SQLite")
+
+LAYOUT_WITH_LEGEND()
+@enduml
