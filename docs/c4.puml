@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Context>
+
+title Level 1: System Context — Project Library
+
+Person(librarian, "Librarian", "Manages books, members, loans, and reservations through the browser.")
+Person(operator, "Operator / Developer", "Queries and lists members from the command line.")
+
+System(library, "Project Library", "Monolithic library management system for catalog, members, loans, and reservations.")
+
+Rel(librarian, library, "Manages catalog and loans using")
+Rel(operator, library, "Queries members via CLI using")
+
+LAYOUT_WITH_LEGEND()
+@enduml
