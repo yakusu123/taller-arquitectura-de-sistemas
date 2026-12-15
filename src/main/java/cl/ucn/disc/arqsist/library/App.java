@@ -30,8 +30,11 @@ public final class App {
     private static final int GRPC_PORT = 50051;
     
     public static void main(String[] args) throws Exception {
+        String dbPath = System.getenv().getOrDefault("DB_PATH", "database.db");
+        String grpcBindHost = System.getenv().getOrDefault("GRPC_BIND_HOST", GRPC_HOST);
+        log.info("config DB_PATH={}, GRPC_BIND_HOST={}", dbPath, grpcBindHost);
         log.info("creating the database");
-        String jdbcUrl = System.getenv().getOrDefault("DB_URL", "jdbc:sqlite:database.db");
+        String jdbcUrl = System.getenv().getOrDefault("DB_URL", "jdbc:sqlite:" + dbPath);
         Database db = new Database(jdbcUrl);
         log.info("seeding the database if empty");
         db.seedIfEmpty();
@@ -47,10 +50,10 @@ public final class App {
         LoanService loanService = new LoanService(loanDao, memberDao, bookService, clock);
         ReservationService reservationService =
                 new ReservationService(reservationDao, memberDao, loanDao, bookService, clock);
-        log.info("starting the member gRPC server on {}:{}", GRPC_HOST, GRPC_PORT);
+        log.info("starting the member gRPC server on {}:{}", grpcBindHost, GRPC_PORT);
 
         Server memberServer = NettyServerBuilder
-                .forAddress(new InetSocketAddress(GRPC_HOST, GRPC_PORT))
+                .forAddress(new InetSocketAddress(grpcBindHost, GRPC_PORT))
                 .addService(new MemberGrpcService(memberService))
                 .build()
                 .start();
