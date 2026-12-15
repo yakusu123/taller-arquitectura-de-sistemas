@@ -43,3 +43,67 @@ Rel(grpc_server, db, "Reads and writes", "JDBC / SQLite")
 
 LAYOUT_WITH_LEGEND()
 @enduml
+
+@startuml
+!include <C4/C4_Component>
+
+title Level 3: Component — Library JVM Process
+
+Container(browser, "Browser UI", "HTML, Bulma CSS, Vanilla JS", "Web interface calling REST endpoints.")
+Container(cli_client, "Member CLI Client", "Java 26, MemberClientApp", "CLI client calling gRPC MemberService.")
+ContainerDb(sqlite, "SQLite Database", "SQLite 3, database.db", "Stores all tables.")
+
+Container_Boundary(jvm, "Library JVM Process") {
+    Component(book_ctrl, "BookController", "Javalin handler", "Handles /books REST routes with pagination.")
+    Component(member_ctrl, "MemberController", "Javalin handler", "Handles /members REST routes.")
+    Component(loan_ctrl, "LoanController", "Javalin handler", "Handles /loans REST routes.")
+    Component(res_ctrl, "ReservationController", "Javalin handler", "Handles /reservations REST routes.")
+    Component(member_grpc, "MemberGrpcService", "gRPC adapter", "Exposes MemberService RPCs via protobuf.")
+
+    Component(book_svc, "BookService", "Domain service", "Manages book catalog and stock.")
+    Component(member_svc, "MemberService", "Domain service", "Manages member registration and search.")
+    Component(loan_svc, "LoanService", "Domain service", "Manages checkouts, returns, and overdue fees.")
+    Component(res_svc, "ReservationService", "Domain service", "Manages reservations and fulfillment.")
+    Component(loan_policy, "LoanPolicy", "Domain policy", "Defines due days (21) and daily fee (1.0).")
+
+    Component(book_dao, "BookDao", "ORMLite DAO", "Persists and paginates books.")
+    Component(member_dao, "MemberDao", "ORMLite DAO", "Persists and searches members.")
+    Component(loan_dao, "LoanDao", "ORMLite DAO", "Persists loans.")
+    Component(res_dao, "ReservationDao", "ORMLite DAO", "Persists reservations.")
+    Component(db_access, "Database", "ORMLite / JDBC", "Manages ConnectionSource and seeding.")
+}
+
+Rel(browser, book_ctrl, "Calls", "HTTP/JSON (7070)")
+Rel(browser, member_ctrl, "Calls", "HTTP/JSON (7070)")
+Rel(browser, loan_ctrl, "Calls", "HTTP/JSON (7070)")
+Rel(browser, res_ctrl, "Calls", "HTTP/JSON (7070)")
+Rel(cli_client, member_grpc, "Calls", "gRPC/Protobuf (50051)")
+
+Rel(book_ctrl, book_svc, "Delegates to", "Java call")
+Rel(member_ctrl, member_svc, "Delegates to", "Java call")
+Rel(loan_ctrl, loan_svc, "Delegates to", "Java call")
+Rel(res_ctrl, res_svc, "Delegates to", "Java call")
+Rel(member_grpc, member_svc, "Delegates to", "Java call")
+
+Rel(book_svc, book_dao, "Reads/writes", "Java call")
+Rel(member_svc, member_dao, "Reads/writes", "Java call")
+
+Rel(loan_svc, loan_dao, "Reads/writes", "Java call")
+Rel(loan_svc, member_dao, "Reads members directly", "Java call")
+Rel(loan_svc, book_svc, "Borrows/returns copy", "Java call")
+Rel(loan_svc, loan_policy, "Calculates due date/fee", "Java call")
+
+Rel(res_svc, res_dao, "Reads/writes", "Java call")
+Rel(res_svc, member_dao, "Reads members directly", "Java call")
+Rel(res_svc, loan_dao, "Creates loans directly", "Java call")
+Rel(res_svc, book_svc, "Borrows copy", "Java call")
+Rel(res_svc, loan_policy, "Calculates due date", "Java call")
+
+Rel(book_dao, db_access, "Uses", "ORMLite")
+Rel(member_dao, db_access, "Uses", "ORMLite")
+Rel(loan_dao, db_access, "Uses", "ORMLite")
+Rel(res_dao, db_access, "Uses", "ORMLite")
+Rel(db_access, sqlite, "Reads and writes", "JDBC / SQLite")
+
+LAYOUT_WITH_LEGEND()
+@enduml
